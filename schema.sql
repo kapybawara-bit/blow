@@ -1,0 +1,3 @@
+CREATE TABLE IF NOT EXISTS panel (id INTEGER PRIMARY KEY CHECK (id = 1), data TEXT NOT NULL, revision INTEGER NOT NULL);
+CREATE TABLE IF NOT EXISTS server_reports (license_key TEXT PRIMARY KEY NOT NULL, ts INTEGER NOT NULL, data TEXT NOT NULL);
+CREATE INDEX IF NOT EXISTS server_reports_ts ON server_reports(ts);

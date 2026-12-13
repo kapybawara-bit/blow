@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Admin | Blow Anticheat</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f8fb;color:#142238;font:15px system-ui,sans-serif}main{max-width:980px;margin:auto;padding:32px 20px}a{color:#1f5eea}section{background:white;border:1px solid #dfe6f0;border-radius:12px;padding:20px;margin-block:16px}button,input,textarea,select{font:inherit;padding:8px 10px;border:1px solid #ccd7e6;border-radius:6px}button{background:#eef3fe;color:#1d49a5;cursor:pointer}form,nav,#permissions{display:flex;flex-wrap:wrap;gap:12px;align-items:center}fieldset{width:100%;border:1px solid #dfe6f0}label{display:inline-flex;align-items:center;gap:6px}pre{white-space:pre-wrap;overflow-wrap:anywhere}article{border-bottom:1px solid #dfe6f0;padding:10px 0}[hidden]{display:none!important}
+
+body{background:radial-gradient(ellipse at 75% 0%,#e8f1ff,transparent 58%),#f4f7fb}
+main{animation:appear .38s ease-out}.brand{display:flex;align-items:center;gap:12px}
+h1,h2,h3{letter-spacing:-.025em}section{box-shadow:0 10px 24px #1328490b}
+button{transition:background .18s ease,transform .18s ease}button:hover{background:#dce9ff;transform:translateY(-1px)}
+button:focus-visible,input:focus-visible{outline:2px solid #1f5eea;outline-offset:2px}
+#presets,#tabs{margin-bottom:14px}#rows article{animation:appear .24s ease-out}
+#rows article p{color:#485872}#actions form{margin-block:12px}#actions h3{width:100%;margin-bottom:0}
+@keyframes appear{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<script src="/staff-ui.js" defer></script>
+</head>
+<body><main>
+<a href="/panel">← Back to panel</a>
+<div class="brand"><img src="/logo.svg" alt="" width="32" height="32"><h1>Admin</h1></div>
+<p id="status" role="status"></p>
+<section id="login" hidden><h2>Staff sign in</h2><form>
+<label>Username <input name="user" autocomplete="username" required></label>
+<label>Password <input name="password" type="password" autocomplete="current-password" required></label>
+<button>Sign in</button></form><p><a href="/api/google/start?next=staff">Continue with Google</a></p></section>
+<section id="admins" hidden><h2>Staff accounts</h2><form>
+<label>Account name <input name="user" pattern="[A-Za-z0-9_.\-]{3,24}" required></label>
+<label>Google email <input name="googleEmail" type="email" autocomplete="off"></label>
+<label>New staff password <input name="password" type="password" minlength="12" maxlength="128" autocomplete="new-password"></label>
+<fieldset><legend>Permissions</legend><nav id="presets" aria-label="Role presets"></nav><div id="permissions"></div></fieldset><button>Save admin</button>
+</form><div id="accounts"></div></section>
+<section id="workspace" hidden><nav id="tabs"></nav><h2 id="view-title"></h2><div id="actions"></div><div id="rows"></div></section>
+<button id="logout" type="button" hidden>Sign out</button>
+</main></body></html>

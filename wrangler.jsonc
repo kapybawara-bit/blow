@@ -1,0 +1,33 @@
+{
+  "name": "blow-anticheat",
+  "main": "worker.mjs",
+  "compatibility_date": "2026-12-12",
+  "compatibility_flags": [
+    "nodejs_compat"
+  ],
+  "assets": {
+    "directory": "./www",
+    "binding": "ASSETS",
+    "html_handling": "drop-trailing-slash",
+    "run_worker_first": [
+      "/api",
+      "/api/*",
+      "/",
+      "/index.html",
+      "/panel",
+      "/panel.html",
+      "/staff",
+      "/staff.html",
+      "/purchase",
+      "/purchase.html"
+    ]
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "blow-ac-db",
+      "database_id": "f2a6abb1-2fcb-447e-84dd-8e46db8447b1"
+    }
+  ],
+  "workers_dev": true
+}

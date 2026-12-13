@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tichet de cumpărare | Blow Anticheat</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 75% 0%,#e8f1ff,transparent 58%),#f4f7fb;color:#142238;font:15px system-ui,sans-serif}
+main{max-width:760px;margin:auto;padding:36px 20px;animation:appear .38s ease-out}
+header{display:flex;align-items:center;gap:12px;margin:20px 0}
+h1{font-size:clamp(23px,5vw,36px);letter-spacing:-.03em;margin:0}
+a{color:#1f5eea}
+section{background:white;border:1px solid #dfe6f0;border-radius:12px;padding:20px;box-shadow:0 10px 24px #1328490b}
+article{margin-block:12px;padding:12px 15px;border-radius:10px;background:#eef3fe;white-space:pre-wrap;overflow-wrap:anywhere;animation:appear .2s ease-out}
+article[data-author="user"]{background:#e5edfc}
+article p{margin:6px 0 0;line-height:1.55}
+textarea,button{font:inherit;border:1px solid #ccd7e6;border-radius:8px;padding:10px}
+textarea{width:100%;margin-block:6px 10px;resize:vertical}
+button{color:white;background:#1f5eea;cursor:pointer;transition:opacity .15s,transform .15s}
+button:hover{transform:translateY(-1px)}
+button:disabled{opacity:.55;cursor:default}
+[hidden]{display:none!important}
+@keyframes appear{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<script src="/purchase-ui.js" defer></script>
+</head>
+<body><main>
+<a href="/">← Înapoi la Blow Anticheat</a>
+<header><img src="/logo.svg" alt="" width="34" height="34"><h1 id="title">Tichet de cumpărare</h1></header>
+<p id="status" role="status">Se deschide tichetul…</p>
+<button id="retry" hidden>Reîncearcă</button>
+<section id="ticket" hidden>
+<div id="messages" role="log" aria-live="polite"></div>
+<form id="reply">
+<label for="message">Mesaj</label>
+<textarea id="message" rows="3" maxlength="4000" required></textarea>
+<button type="submit">Trimite mesajul</button>
+</form>
+</section>
+</main></body>
+</html>
